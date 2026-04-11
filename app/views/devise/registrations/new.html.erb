@@ -1,0 +1,49 @@
+<section class="min-h-screen flex flex-col lg:flex-row">
+  <div class="lg:w-1/2 flex items-center justify-center p-8">
+    <%= image_tag "Login.jpg", alt: "Wine Shop", class: "max-w-md w-full h-auto drop-shadow-xl" %>
+  </div>
+
+  <div class="lg:w-1/2 flex items-center justify-center p-8">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-6">Criar conta</h1>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div>
+          <%= f.label :nome, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.text_field :nome, autofocus: true,
+                class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-[#FF2D55] focus:outline-none focus:ring-1 focus:ring-[#FF2D55]" %>
+        </div>
+
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.email_field :email, autocomplete: "email",
+                class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-[#FF2D55] focus:outline-none focus:ring-1 focus:ring-[#FF2D55]" %>
+        </div>
+
+        <div>
+          <%= f.label :password, class: "block text-sm font-medium text-gray-700" %>
+          <% if @minimum_password_length %>
+            <p class="text-xs text-gray-500 mt-1"><%= @minimum_password_length %> caracteres no mínimo</p>
+          <% end %>
+          <%= f.password_field :password, autocomplete: "new-password",
+                class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-[#FF2D55] focus:outline-none focus:ring-1 focus:ring-[#FF2D55]" %>
+        </div>
+
+        <div>
+          <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",
+                class: "mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:border-[#FF2D55] focus:outline-none focus:ring-1 focus:ring-[#FF2D55]" %>
+        </div>
+
+        <%= f.submit "Criar conta",
+              class: "w-full bg-[#FF2D55] text-white font-semibold py-3 rounded-lg hover:brightness-110 transition cursor-pointer" %>
+      <% end %>
+
+      <div class="mt-6 text-sm text-center space-y-2 text-gray-600">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</section>

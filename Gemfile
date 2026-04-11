@@ -19,6 +19,13 @@ gem "tailwindcss-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# Authentication [https://github.com/heartcombo/devise]
+gem "devise"
+# Portuguese translations for Rails built-in messages
+gem "rails-i18n"
+# Portuguese translations + views for Devise
+gem "devise-i18n"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
